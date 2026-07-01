@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ryan Yang — Portfolio</title>
+<meta name="description" content="Ryan Yang이 만든 웹 제품들. Atelier, LLM BYOS Proxy, Holdout 등.">
+<meta property="og:title" content="Ryan Yang — Portfolio">
+<meta property="og:description" content="아이디어를 제품으로. Ryan Yang이 만든 웹 프로젝트 모음.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  :root{ --bg:#eceef2; --card:#fff; --ink:#14161c; --sub:#6b7280; }
+  html{ scroll-behavior:smooth; }
+  body{ font-family:'Space Grotesk',sans-serif; background:var(--bg); color:var(--ink); -webkit-font-smoothing:antialiased; }
+  .wrap{ max-width:1160px; margin:0 auto; padding:28px 24px 60px; }
+
+  .nav{ display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; }
+  .nav .logo{ font-weight:700; font-size:20px; display:flex; align-items:center; gap:9px; letter-spacing:-.01em; }
+  .nav .logo i{ width:26px; height:26px; border-radius:8px; background:linear-gradient(135deg,#6366f1,#ec4899); display:inline-block; }
+  .nav .right{ display:flex; align-items:center; gap:8px; }
+  .nav .link{ color:var(--sub); text-decoration:none; font-size:14px; padding:8px 12px; border-radius:100px; }
+  .nav .link:hover{ color:var(--ink); }
+  .nav .cta{ background:var(--ink); color:#fff; padding:10px 20px; border-radius:100px; font-size:14px; text-decoration:none; font-weight:500; }
+
+  .grid{ display:grid; grid-template-columns:repeat(4,1fr); grid-auto-rows:184px; gap:16px; }
+  .tile{ background:var(--card); border-radius:24px; padding:26px; text-decoration:none; color:var(--ink); position:relative; overflow:hidden; transition:transform .25s, box-shadow .25s; display:flex; flex-direction:column; }
+  a.tile:hover{ transform:translateY(-4px); box-shadow:0 20px 50px rgba(20,22,28,.13); }
+  .c2{ grid-column:span 2; } .r2{ grid-row:span 2; }
+
+  .intro{ grid-column:span 2; grid-row:span 2; background:linear-gradient(150deg,#181a22,#2c2e3c); color:#fff; justify-content:space-between; }
+  .intro .eye{ font-size:13px; opacity:.6; letter-spacing:.1em; text-transform:uppercase; }
+  .intro h1{ font-size:clamp(30px,4vw,46px); line-height:1.06; font-weight:600; letter-spacing:-.02em; }
+  .intro h1 span{ background:linear-gradient(90deg,#a5b4fc,#f0abfc); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
+  .intro p{ opacity:.72; font-size:15px; max-width:340px; line-height:1.55; }
+
+  .tile .kick{ font-size:13px; letter-spacing:.02em; display:flex; align-items:center; gap:8px; }
+  .tile .kick .live{ width:7px; height:7px; border-radius:50%; background:#4ade80; box-shadow:0 0 0 3px rgba(74,222,128,.25); }
+  .tile h3{ font-size:27px; font-weight:600; margin-top:auto; letter-spacing:-.01em; }
+  .tile .d{ font-size:14px; margin-top:7px; line-height:1.5; }
+  .tile .host{ font-size:12.5px; margin-top:12px; opacity:.75; font-variant-numeric:tabular-nums; }
+  .tile .arrow{ position:absolute; top:24px; right:24px; width:34px; height:34px; border-radius:50%; background:rgba(0,0,0,.06); display:grid; place-items:center; font-size:15px; transition:.25s; }
+  a.tile:hover .arrow{ background:var(--ink); color:#fff; transform:rotate(-45deg); }
+
+  /* live-preview project cards */
+  .shotcard{ padding:0; color:#fff; background:#0d0e12; }
+  .shotcard .shot{ position:absolute; inset:0; overflow:hidden; background:#0d0e12; }
+  .shotcard .shot iframe{ position:absolute; top:0; left:0; width:1280px; height:832px; border:0; transform:scale(var(--s,.3)); transform-origin:top left; pointer-events:none; }
+  .shotcard .veil{ position:absolute; inset:0; z-index:1;
+    background:linear-gradient(to top, rgba(9,10,14,.94) 0%, rgba(9,10,14,.6) 26%, rgba(9,10,14,.05) 52%, rgba(9,10,14,.15) 100%); }
+  .shotcard .content{ position:relative; z-index:2; margin-top:auto; padding:24px 26px; }
+  .shotcard .arrow{ z-index:3; background:rgba(255,255,255,.22); color:#fff; backdrop-filter:blur(6px); }
+  .shotcard .kick{ color:rgba(255,255,255,.88); }
+  .shotcard h3{ color:#fff; }
+  .shotcard .d{ color:rgba(255,255,255,.82); }
+  .shotcard.coming{ background:radial-gradient(120% 120% at 20% 0%,#2a2d3a,#141620); }
+  .shotcard.coming .kick .live{ background:#fbbf24; box-shadow:0 0 0 3px rgba(251,191,36,.25); }
+
+  .stat-tile{ justify-content:center; }
+  .stat-tile .big{ font-size:52px; font-weight:700; letter-spacing:-.03em; line-height:1; }
+  .stat-tile .lab{ font-size:14px; color:var(--sub); margin-top:8px; }
+
+  .contact{ grid-column:span 2; background:var(--ink); color:#fff; justify-content:center; gap:14px; padding:34px; }
+  .contact h3{ font-size:24px; font-weight:600; line-height:1.2; }
+  .contact a{ color:#a5b4fc; text-decoration:none; font-size:16px; display:inline-flex; align-items:center; gap:8px; align-self:flex-start; padding:9px 16px; border-radius:100px; background:rgba(165,180,252,.12); transition:background .2s; }
+  .contact a:hover{ background:rgba(165,180,252,.22); }
+  .contact a::after{ content:"→"; opacity:.7; }
+
+  footer{ display:flex; justify-content:space-between; align-items:center; margin-top:26px; padding-top:22px; border-top:1px solid #dcdee4; color:var(--sub); font-size:13px; flex-wrap:wrap; gap:8px; }
+  footer a{ color:var(--sub); text-decoration:none; }
+  footer a:hover{ color:var(--ink); }
+
+  @media(max-width:820px){
+    .grid{ grid-template-columns:repeat(2,1fr); }
+    .intro{ grid-column:span 2; }
+    .c2{ grid-column:span 2; }
+  }
+  @media(max-width:520px){
+    .grid{ grid-template-columns:1fr; }
+    .intro,.c2,.contact{ grid-column:span 1; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="nav">
+      <div class="logo">Ryan Yang</div>
+      <div class="right">
+        <a class="link" href="#works">Works</a>
+        <a class="cta" href="mailto:orange881217@gmail.com">Get in touch</a>
+      </div>
+    </div>
+
+    <div class="grid" id="works">
+      <div class="tile intro">
+        <div class="eye">Portfolio · 2026</div>
+        <div>
+          <h1>아이디어를<br><span>제품으로.</span></h1>
+        </div>
+        <p>제가 직접 기획 · 디자인 · 개발해 세상에 내보낸 프로젝트들입니다.</p>
+      </div>
+
+      <!-- Atelier (featured) -->
+      <a class="tile shotcard c2" style="--s:.46" href="https://atelyer.studio" target="_blank" rel="noopener">
+        <div class="shot"><iframe src="https://atelyer.studio" loading="lazy" title="Atelier preview" tabindex="-1" scrolling="no"></iframe></div>
+        <div class="veil"></div>
+        <div class="arrow">→</div>
+        <div class="content">
+          <div class="kick"><span class="live"></span> SaaS Platform · Live</div>
+          <h3>Atelier</h3>
+          <div class="d">아이디어에서 결제 고객까지. 프로덕션 레디 SaaS를 빠르게.</div>
+        </div>
+      </a>
+
+      <!-- BYOS Proxy -->
+      <a class="tile shotcard" style="--s:.26" href="https://byos.atelyer.studio" target="_blank" rel="noopener">
+        <div class="shot"><iframe src="https://byos.atelyer.studio" loading="lazy" title="BYOS Proxy preview" tabindex="-1" scrolling="no"></iframe></div>
+        <div class="veil"></div>
+        <div class="arrow">→</div>
+        <div class="content">
+          <div class="kick"><span class="live"></span> Dev Tools</div>
+          <h3>BYOS Proxy</h3>
+        </div>
+      </a>
+
+      <!-- Holdout -->
+      <a class="tile shotcard" style="--s:.26" href="https://holdout.atelyer.studio" target="_blank" rel="noopener">
+        <div class="shot"><iframe src="https://holdout.atelyer.studio" loading="lazy" title="Holdout preview" tabindex="-1" scrolling="no"></iframe></div>
+        <div class="veil"></div>
+        <div class="arrow">→</div>
+        <div class="content">
+          <div class="kick"><span class="live"></span> AI Analytics</div>
+          <h3>Holdout</h3>
+        </div>
+      </a>
+
+      <div class="tile stat-tile"><div class="big">4</div><div class="lab">live<br>projects</div></div>
+
+      <!-- Jiwon On -->
+      <a class="tile shotcard c2" style="--s:.46" href="https://jiwon-on.atelyer.studio" target="_blank" rel="noopener">
+        <div class="shot"><iframe src="https://jiwon-on.atelyer.studio" loading="lazy" title="지원온 preview" tabindex="-1" scrolling="no"></iframe></div>
+        <div class="veil"></div>
+        <div class="arrow">→</div>
+        <div class="content">
+          <div class="kick"><span class="live"></span> Gov-Tech · Live</div>
+          <h3>지원온</h3>
+          <div class="d">IT 창업 정부지원금을 한눈에. AI가 조건에 맞는 사업을 추천.</div>
+        </div>
+      </a>
+
+      <div class="tile stat-tile"><div class="big">∞</div><div class="lab">ideas<br>shipping</div></div>
+    </div>
+
+    <footer>
+      <span>© 2026 Ryan Yang</span>
+      <span>
+        <a href="mailto:orange881217@gmail.com">Email</a> ·
+        <a href="https://github.com/wickedev" target="_blank" rel="noopener">GitHub</a>
+      </span>
+    </footer>
+  </div>
+</body>
+</html>
