@@ -57,6 +57,13 @@
   .shotcard .d{ color:rgba(255,255,255,.82); }
   .shotcard.coming{ background:radial-gradient(120% 120% at 20% 0%,#2a2d3a,#141620); }
   .shotcard.coming .kick .live{ background:#fbbf24; box-shadow:0 0 0 3px rgba(251,191,36,.25); }
+  /* featured (large) card */
+  .shotcard.featured .content{ padding:30px 32px; }
+  .shotcard.featured h3{ font-size:40px; margin-top:2px; letter-spacing:-.02em; }
+  .shotcard.featured .d{ font-size:16px; max-width:420px; margin-top:10px; }
+  .shotcard.featured .kick{ font-weight:600; }
+  .shotcard.featured .kick .star{ color:#fbbf24; }
+  .shotcard.featured .arrow{ width:40px; height:40px; font-size:17px; }
 
   .stat-tile{ justify-content:center; }
   .stat-tile .big{ font-size:52px; font-weight:700; letter-spacing:-.03em; line-height:1; }
@@ -103,14 +110,14 @@
       </div>
 
       <!-- Atelier (featured) -->
-      <a class="tile shotcard c2" style="--s:.46" href="https://atelyer.studio" target="_blank" rel="noopener">
+      <a class="tile shotcard featured c2 r2" style="--s:.5" href="https://atelyer.studio" target="_blank" rel="noopener">
         <div class="shot"><iframe src="https://atelyer.studio" loading="lazy" title="Atelier preview" tabindex="-1" scrolling="no"></iframe></div>
         <div class="veil"></div>
         <div class="arrow">→</div>
         <div class="content">
-          <div class="kick"><span class="live"></span> SaaS Platform · Live</div>
+          <div class="kick"><span class="star">★</span> SaaS Platform · Featured</div>
           <h3>Atelier</h3>
-          <div class="d">아이디어에서 결제 고객까지. 프로덕션 레디 SaaS를 빠르게.</div>
+          <div class="d">아이디어에서 결제 고객까지. 프로덕션 레디 SaaS를 빠르게 만들고 배포하는 개발 플랫폼.</div>
         </div>
       </a>
 
@@ -147,6 +154,8 @@
         </div>
       </a>
 
+      <div class="tile stat-tile"><div class="big">5</div><div class="lab">live<br>projects</div></div>
+
       <!-- Jiwon On -->
       <a class="tile shotcard c2" style="--s:.46" href="https://jiwon-on.atelyer.studio" target="_blank" rel="noopener">
         <div class="shot"><iframe src="https://jiwon-on.atelyer.studio" loading="lazy" title="지원온 preview" tabindex="-1" scrolling="no"></iframe></div>
@@ -159,7 +168,8 @@
         </div>
       </a>
 
-      <div class="tile stat-tile"><div class="big">5</div><div class="lab">live<br>projects</div></div>
+      <div class="tile stat-tile"><div class="big">6</div><div class="lab">years<br>building</div></div>
+      <div class="tile stat-tile"><div class="big">∞</div><div class="lab">ideas<br>shipping</div></div>
     </div>
 
     <footer>
